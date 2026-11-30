@@ -1,0 +1,49 @@
+﻿@model MyAcademy_PortfolioProject.Models.AdminSignInInput
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yönetici Girişi | Portfolyo</title>
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-login.css")" />
+</head>
+<body>
+    <main class="login-card">
+        <header class="login-header">
+            <h1>Yönetici Girişi</h1>
+            <p>Admin paneline geçmek için e-posta adresinle giriş yap.</p>
+        </header>
+
+        <form asp-area="" asp-controller="AdminLogin" asp-action="SignIn"
+              method="post" asp-antiforgery="true">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="login-errors" role="alert"></div>
+
+            <div class="login-field">
+                <label asp-for="Email">E-posta</label>
+                <input asp-for="Email" type="email" maxlength="254"
+                       autocomplete="username" placeholder="ornek@mail.com" required />
+                <span asp-validation-for="Email" class="login-errors"></span>
+            </div>
+
+            <div class="login-field">
+                <label asp-for="Password">Şifre</label>
+                <input asp-for="Password" type="password" maxlength="128"
+                       autocomplete="current-password" required />
+                <span asp-validation-for="Password" class="login-errors"></span>
+            </div>
+
+            <button class="login-submit" type="submit">Giriş Yap</button>
+            <a asp-area="" asp-controller="Default" asp-action="Index" class="login-back">
+                Portfolyoya Dön
+            </a>
+        </form>
+    </main>
+</body>
+</html>

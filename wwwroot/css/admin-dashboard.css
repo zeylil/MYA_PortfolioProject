@@ -1,0 +1,113 @@
+﻿.portfolio-dashboard {
+    --dashboard-purple: #512e86;
+    --dashboard-lilac: #f2eafb;
+    --dashboard-border: #e9e0f3;
+    color: #29223a;
+}
+
+    .portfolio-dashboard .dashboard-banner {
+        border-radius: 1rem;
+        color: #f5ecff;
+        background: linear-gradient(115deg, #442275, #6847aa);
+    }
+
+    .portfolio-dashboard .dashboard-banner-link,
+    .portfolio-dashboard .dashboard-link,
+    .portfolio-dashboard .dashboard-button {
+        color: var(--dashboard-purple);
+        font-weight: 600;
+    }
+
+    .portfolio-dashboard .dashboard-button {
+        border: 1px solid #ad9ac9;
+    }
+
+        .portfolio-dashboard .dashboard-button:hover {
+            background: var(--dashboard-lilac);
+        }
+
+    .portfolio-dashboard .dashboard-panel {
+        min-width: 0;
+        border: 1px solid var(--dashboard-border);
+        border-radius: 1rem;
+        box-shadow: 0 .3rem 1rem #4422750d;
+        background: #fff;
+    }
+
+    .portfolio-dashboard .dashboard-stats {
+        display: grid;
+        gap: .75rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    }
+
+    .portfolio-dashboard .dashboard-icon {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: .65rem;
+    }
+
+    .portfolio-dashboard .dash-purple {
+        background: #f2eafb;
+        color: #512e86;
+    }
+
+    .portfolio-dashboard .dash-mint {
+        background: #e5f5ed;
+        color: #165f42;
+    }
+
+    .portfolio-dashboard .dash-blue {
+        background: #e8f1ff;
+        color: #255586;
+    }
+
+    .portfolio-dashboard .dash-amber {
+        background: #fff0e6;
+        color: #884318;
+    }
+
+    .portfolio-dashboard .dashboard-badge {
+        display: inline-block;
+        padding: .35rem .65rem;
+        border-radius: 999px;
+        font-size: .8rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .portfolio-dashboard .dashboard-table thead th {
+        --bs-table-bg: #f5effc;
+        --bs-table-color: #512e86;
+    }
+
+    .portfolio-dashboard .dashboard-bar-track {
+        height: .5rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #f2eafb;
+    }
+
+    .portfolio-dashboard .dashboard-bar {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #6745ad, #9672d4);
+    }
+
+    .portfolio-dashboard .dashboard-shortcut {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .7rem .8rem;
+        border: 1px solid var(--dashboard-border);
+        border-radius: .65rem;
+        text-decoration: none;
+        color: var(--dashboard-purple);
+        font-weight: 600;
+    }
+
+        .portfolio-dashboard .dashboard-shortcut:hover {
+            background: var(--dashboard-lilac);
+        }

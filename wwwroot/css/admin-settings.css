@@ -1,0 +1,80 @@
+﻿.settings-admin {
+    --settings-purple: #512e86;
+    --settings-lilac: #f2eafb;
+    --settings-border: #e9e0f3;
+    color: #29223a;
+}
+
+    .settings-admin .settings-banner {
+        color: #fff;
+        border-radius: 1rem;
+        background: linear-gradient(115deg, #442275, #6847aa);
+    }
+
+    .settings-admin .settings-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: clamp(1rem, 3vw, 1.4rem);
+        border: 1px solid var(--settings-border);
+        border-radius: 1rem;
+        box-shadow: 0 .3rem 1rem #4422750d;
+        background: #fff;
+    }
+
+    .settings-admin .settings-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        flex-shrink: 0;
+        display: inline-grid;
+        place-items: center;
+        border-radius: .7rem;
+        background: var(--settings-lilac);
+        color: var(--settings-purple);
+    }
+
+    .settings-admin .settings-banner .settings-icon {
+        background: #fff3;
+        color: #fff;
+    }
+
+    .settings-admin .settings-icon-mint {
+        background: #e5f5ed;
+        color: #165f42;
+    }
+
+    .settings-admin .settings-icon-peach {
+        background: #fff0e6;
+        color: #884318;
+    }
+
+    .settings-admin .settings-photo {
+        border-radius: .85rem;
+        border: 1px solid var(--settings-border);
+        object-fit: cover;
+    }
+
+    .settings-admin .form-label {
+        font-weight: 600;
+    }
+
+    .settings-admin .settings-document {
+        align-self: flex-start;
+        color: var(--settings-purple);
+    }
+
+    .settings-admin .settings-save {
+        align-self: flex-start;
+        background: var(--settings-purple);
+        color: #fff;
+    }
+
+        .settings-admin .settings-save:hover {
+            background: #402265;
+            color: #fff;
+        }
+
+    .settings-admin .form-control:focus {
+        border-color: #9370cb;
+        box-shadow: 0 0 0 .2rem #9370cb33;
+    }

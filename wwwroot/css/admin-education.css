@@ -1,0 +1,79 @@
+﻿.education-admin {
+    --education-ink: #422873;
+    --education-border: #e9e0f5;
+}
+
+.education-banner {
+    border-radius: 1rem;
+    background: linear-gradient(115deg, #442275, #6847aa);
+    color: #f5ecff;
+}
+
+.education-add {
+    color: var(--education-ink);
+    font-weight: 600;
+}
+
+.education-stat, .education-panel {
+    background: #fff;
+    border: 1px solid var(--education-border);
+    border-radius: 1rem;
+    box-shadow: 0 .3rem 1rem #4422750d;
+}
+
+.education-stat {
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.education-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex-shrink: 0;
+    border-radius: .75rem;
+    background: #f0e8fd;
+    color: var(--education-ink);
+}
+
+.education-stat-active .education-stat-icon, .education-status-active {
+    background: #e6f6ed;
+    color: #176245;
+}
+
+.education-stat-inactive .education-stat-icon, .education-status-inactive {
+    background: #fff0e6;
+    color: #884318;
+}
+
+.education-stat-label {
+    color: #5d536f;
+    font-size: .86rem;
+}
+
+.education-table thead th {
+    --bs-table-bg: #f4eeff;
+    --bs-table-color: #422873;
+    white-space: nowrap;
+}
+
+.education-description {
+    min-width: 12rem;
+    max-width: 25rem;
+    font-size: .88rem;
+}
+
+.education-status {
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    padding: .35rem .65rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}

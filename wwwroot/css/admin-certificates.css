@@ -1,0 +1,84 @@
+﻿.certificate-admin {
+    --certificate-purple: #54358e;
+    --certificate-dark: #432373;
+    --certificate-soft: #f1e9fc;
+    --certificate-border: #e8dcf3;
+    color: #29223a;
+}
+
+    .certificate-admin.certificate-form {
+        max-width: 850px;
+    }
+
+    .certificate-admin .certificate-banner {
+        padding: clamp(1rem, 3vw, 1.65rem);
+        border-radius: 1rem;
+        background: linear-gradient(115deg, #442275, #6847aa);
+        color: #f5ecff;
+    }
+
+    .certificate-admin .certificate-card {
+        padding: clamp(1rem, 3vw, 1.4rem);
+        border: 1px solid var(--certificate-border);
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 .35rem 1rem #4422750c;
+        overflow-wrap: anywhere;
+    }
+
+    .certificate-admin .certificate-icon {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: .75rem;
+        background: var(--certificate-soft);
+        color: var(--certificate-purple);
+        font-size: 1.1rem;
+    }
+
+    .certificate-admin .certificate-banner .certificate-icon {
+        background: #fff2;
+        color: #fff;
+    }
+
+    .certificate-admin .certificate-year {
+        background: var(--certificate-soft);
+        color: var(--certificate-dark);
+    }
+
+    .certificate-admin .certificate-issuer {
+        color: #60566f;
+    }
+
+    .certificate-admin .certificate-banner-link,
+    .certificate-admin .certificate-document-link {
+        color: var(--certificate-dark);
+        font-weight: 600;
+    }
+
+    .certificate-admin .certificate-edit {
+        border: 1px solid #ae9acb;
+        color: var(--certificate-dark);
+    }
+
+        .certificate-admin .certificate-edit:hover {
+            background: var(--certificate-soft);
+            color: var(--certificate-dark);
+        }
+
+    .certificate-admin .certificate-save {
+        background: var(--certificate-purple);
+        color: #fff;
+    }
+
+        .certificate-admin .certificate-save:hover {
+            background: var(--certificate-dark);
+            color: #fff;
+        }
+
+    .certificate-admin .form-control:focus {
+        border-color: #9472cd;
+        box-shadow: 0 0 0 .2rem #9472cd33;
+    }

@@ -1,0 +1,98 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Experience>
+
+@{
+    var index = 0;
+    var colors = new[] { "bg-icon-purple", "bg-icon-blue", "bg-icon-peach" };
+    var icons = new[] { "bi-building", "bi-pc-display", "bi-award" };
+
+    void Card(MyAcademy_PortfolioProject.Entities.Experience item, string color)
+    {
+        var points = (item.Description ?? "")
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var tags = (item.Tags ?? "")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        var typeColor = item.WorkType switch
+        {
+            "Online Eğitim" => "success",
+            "Yarı Zamanlı" => "primary",
+            "Staj" => "warning",
+            _ => "secondary"
+        };
+        var typeClass = $"bg-{typeColor}-subtle text-{typeColor} border border-{typeColor}-subtle";
+
+        <div class="timeline-content-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge-year @color">
+                    <i class="bi bi-briefcase"></i> @item.Duration
+                </span>
+                <span class="badge @typeClass rounded-pill px-3 py-1 small">@item.WorkType</span>
+            </div>
+            <h4 class="fs-5 fw-bold mb-1">@item.Title</h4>
+            <div class="text-primary fw-semibold small mb-3">@item.CompanyName</div>
+            <ul class="text-secondary small ps-3 mb-3" style="line-height: 1.6;">
+                @foreach (var point in points)
+                {
+                    <li>@point</li>
+                }
+            </ul>
+            <div>
+                @foreach (var tag in tags)
+                {
+                    <span class="tech-tag">@tag</span>
+                }
+            </div>
+        </div>
+    }
+}
+
+<section id="experience">
+    <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+            <span class="section-eyebrow">PROFESYONEL YOLCULUK</span>
+            <h2 class="section-title">Deneyimlerim</h2>
+            <p class="section-subtitle">Gerçek dünya problemlerini çözerken edindiğim tecrübeler.</p>
+        </div>
+
+        <div class="timeline-container">
+            @foreach (var item in Model)
+            {
+                var color = colors[index % colors.Length];
+                var icon = icons[index % icons.Length];
+                var isLeft = index % 2 == 0;
+                index++;
+
+                <div class="timeline-item row align-items-center g-4 reveal-on-scroll">
+                    @if (isLeft)
+                    {
+                        <div class="col-lg-6 timeline-left order-2 order-lg-1">
+                            @{
+                                Card(item, color);
+                            }
+                        </div>
+                        <div class="timeline-marker">
+                            <i class="bi @icon"></i>
+                        </div>
+                        <div class="col-lg-6 timeline-right order-1 order-lg-2 d-none d-lg-block">
+                            <div class="text-secondary small fst-italic">@item.SideTitle</div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-lg-6 timeline-left d-none d-lg-block">
+                            <div class="text-secondary small fst-italic">@item.SideTitle</div>
+                        </div>
+                        <div class="timeline-marker">
+                            <i class="bi @icon"></i>
+                        </div>
+                        <div class="col-lg-6 timeline-right">
+                            @{
+                                Card(item, color);
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>

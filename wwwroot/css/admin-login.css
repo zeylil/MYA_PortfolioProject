@@ -1,0 +1,107 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #282031;
+    background: radial-gradient(ellipse at 20% 15%, #e9dffd 0, transparent 40%), #f7f5fc;
+}
+
+.login-card {
+    width: min(100%, 29rem);
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8ddf2;
+    border-radius: 1.2rem;
+    box-shadow: 0 .7rem 2.5rem #44227514;
+}
+
+.login-header {
+    padding: 1.7rem 1.7rem 1.5rem;
+    background: linear-gradient(115deg, #442275, #6847aa);
+    color: #fff;
+}
+
+    .login-header h1 {
+        margin: 0 0 .3rem;
+        font-size: 1.6rem;
+    }
+
+    .login-header p {
+        margin: 0;
+        color: #f6efff;
+    }
+
+.login-card form {
+    padding: 1.6rem;
+}
+
+.login-field {
+    margin-bottom: 1rem;
+}
+
+    .login-field label {
+        display: block;
+        margin-bottom: .35rem;
+        font-weight: 600;
+    }
+
+    .login-field input {
+        width: 100%;
+        padding: .7rem .8rem;
+        border: 1px solid #d5c8e7;
+        border-radius: .6rem;
+        font: inherit;
+        color: inherit;
+    }
+
+        .login-field input:focus-visible,
+        .login-submit:focus-visible,
+        .login-back:focus-visible {
+            outline: 2px solid #6745ad;
+            outline-offset: 3px;
+        }
+
+.login-submit {
+    width: 100%;
+    padding: .75rem;
+    border: 0;
+    border-radius: .6rem;
+    background: #59398c;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+    .login-submit:hover {
+        background: #452873;
+    }
+
+.login-back {
+    display: block;
+    margin-top: .8rem;
+    text-align: center;
+    color: #512e86;
+}
+
+.login-errors {
+    color: #a3152b;
+    font-size: .9rem;
+}
+
+    .login-errors ul {
+        margin: 0 0 .85rem;
+        padding-left: 1.15rem;
+    }
+
+.validation-summary-valid, .field-validation-valid {
+    display: none;
+}

@@ -1,0 +1,324 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+@await Component.InvokeAsync("_DefaultHeadComponentPartial")
+<body>
+
+    @await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+
+    @await Component.InvokeAsync("_DefaultHeroSectionComponentPartial")
+
+    <!-- Infinite Soft Marquee for Technologies -->
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> C# .NET</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> ASP.NET Core</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Microsoft SQL Server</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Entity Framework Core</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> RESTful API Design</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Clean Architecture</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Bootstrap 5</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> JavaScript (ES6+)</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Docker & Git</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> PostgreSQL</div>
+            <!-- Duplicate for seamless infinite loop -->
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> C# .NET</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> ASP.NET Core</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Microsoft SQL Server</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Entity Framework Core</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> RESTful API Design</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Clean Architecture</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Bootstrap 5</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> JavaScript (ES6+)</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> Docker & Git</div>
+            <div class="marquee-item"><i class="bi bi-check2-circle"></i> PostgreSQL</div>
+        </div>
+    </div>
+
+    <!-- About Me Section -->
+    @await Component.InvokeAsync("_DefaultAboutComponentPartial")
+
+    <!-- Education Section -->
+    @await Component.InvokeAsync("_DefaultEducationComponentPartial")
+
+    <!-- Work Experience Section -->
+    @await Component.InvokeAsync("_DefaultExperienceComponentPartial")
+
+    <!-- Technical Skills Section -->
+    @await Component.InvokeAsync("_DefaultSkillsComponentPartial")
+
+    @await Component.InvokeAsync("_DefaultProjectComponentPartial")
+
+    <!-- Personal Workflow Section -->
+    <section id="workflow" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div class="text-center mb-5 reveal-on-scroll">
+                <span class="section-eyebrow">NASIL ÇALIŞIYORUM?</span>
+                <h2 class="section-title">Fikirden Ürüne Yolculuk</h2>
+                <p class="section-subtitle">Her projeye planlı, sürdürülebilir ve kullanıcı odaklı bir yaklaşımla başlıyorum.</p>
+            </div>
+
+            <div class="row g-4 position-relative">
+                <!-- Step 1 -->
+                <div class="col-lg-3 col-md-6 reveal-on-scroll">
+                    <div class="workflow-step-card">
+                        <div class="workflow-num">01</div>
+                        <div class="float-icon-box bg-icon-purple mb-3">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h4 class="fs-5 fw-bold mb-2">Analiz</h4>
+                        <p class="text-secondary small mb-0">İhtiyaçları ve hedefleri anlayarak doğru çözümü planlarım.</p>
+                        <div class="workflow-arrow d-none d-lg-flex">
+                            <i class="bi bi-arrow-right-short fs-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-3 col-md-6 reveal-on-scroll">
+                    <div class="workflow-step-card">
+                        <div class="workflow-num">02</div>
+                        <div class="float-icon-box bg-icon-blue mb-3">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4 class="fs-5 fw-bold mb-2">Tasarım</h4>
+                        <p class="text-secondary small mb-0">Uygulama mimarisini ve kullanıcı deneyimini şekillendiririm.</p>
+                        <div class="workflow-arrow d-none d-lg-flex">
+                            <i class="bi bi-arrow-right-short fs-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-3 col-md-6 reveal-on-scroll">
+                    <div class="workflow-step-card">
+                        <div class="workflow-num">03</div>
+                        <div class="float-icon-box bg-icon-mint mb-3">
+                            <i class="bi bi-code-square"></i>
+                        </div>
+                        <h4 class="fs-5 fw-bold mb-2">Geliştirme</h4>
+                        <p class="text-secondary small mb-0">Temiz, sürdürülebilir ve ölçeklenebilir kod geliştiririm.</p>
+                        <div class="workflow-arrow d-none d-lg-flex">
+                            <i class="bi bi-arrow-right-short fs-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="col-lg-3 col-md-6 reveal-on-scroll">
+                    <div class="workflow-step-card">
+                        <div class="workflow-num">04</div>
+                        <div class="float-icon-box bg-icon-peach mb-3">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+                        <h4 class="fs-5 fw-bold mb-2">Test ve İyileştirme</h4>
+                        <p class="text-secondary small mb-0">Kalite, performans ve kullanılabilirlik odaklı testler gerçekleştiririm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    @await Component.InvokeAsync("_DefaultCertificateComponentPartial")
+
+    <!-- Contact Section -->
+    @await Component.InvokeAsync("_DefaultContactComponentPartial")
+
+    <!-- Footer -->
+    @await Component.InvokeAsync("_DefaultFooterComponenetPartial")
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Sayfanın Başına Çık">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vanilla JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+          // 1. TYPING ANIMATION (Turkish sentences, letter-by-letter, infinite loop)
+          const sentences = [
+            "Modern Web Uygulamaları Geliştiriyorum.",
+            "Yazılımla Problemlere Çözüm Üretiyorum.",
+            "Kullanıcı Odaklı Deneyimler Tasarlıyorum.",
+            "Yeni Teknolojilerle Geleceği İnşa Ediyorum."
+          ];
+
+          const typedTextElement = document.getElementById('typedText');
+          let sentenceIndex = 0;
+          let charIndex = 0;
+          let isDeleting = false;
+          const typeSpeed = 75;      // 60-90ms typing delay
+          const backSpeed = 40;      // deleting speed
+          const waitTime = 1800;     // ~1800ms display time once finished
+
+          function typeLoop() {
+            const currentSentence = sentences[sentenceIndex];
+
+            if (isDeleting) {
+              typedTextElement.textContent = currentSentence.substring(0, charIndex - 1);
+              charIndex--;
+            } else {
+              typedTextElement.textContent = currentSentence.substring(0, charIndex + 1);
+              charIndex++;
+            }
+
+            let currentDelay = isDeleting ? backSpeed : typeSpeed;
+
+            if (!isDeleting && charIndex === currentSentence.length) {
+              currentDelay = waitTime;
+              isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+              isDeleting = false;
+              sentenceIndex = (sentenceIndex + 1) % sentences.length;
+              currentDelay = 350; // pause before next sentence
+            }
+
+            setTimeout(typeLoop, currentDelay);
+          }
+
+          if (typedTextElement) {
+            setTimeout(typeLoop, 500);
+          }
+
+                 // 2. NAVBAR SCROLL EFFECT & ACTIVE LINK
+        const navbar = document.getElementById('mainNavbar');
+        const scrollTopBtn = document.getElementById('scrollToTopBtn');
+
+        const sectionLinks = Array.from(
+            navbar.querySelectorAll('.nav-link[href^="#"]')
+        );
+
+        const menuSections = sectionLinks
+            .map(link => ({
+                link,
+                section: document.getElementById(link.hash.slice(1))
+            }))
+            .filter(item => item.section);
+
+        function updateNavbarOnScroll() {
+            const isScrolled = window.scrollY > 50;
+            navbar.classList.toggle('scrolled', isScrolled);
+            scrollTopBtn?.classList.toggle('visible', isScrolled);
+
+            if (!menuSections.length) return;
+
+            const marker = navbar.getBoundingClientRect().bottom + 12;
+            let activeLink = menuSections[0].link;
+
+            for (const { link, section } of menuSections) {
+                if (section.getBoundingClientRect().top <= marker) {
+                    activeLink = link;
+                }
+            }
+
+            const page = document.scrollingElement;
+            const maxScroll = page.scrollHeight - page.clientHeight;
+
+            if (maxScroll > 0 && page.scrollTop >= maxScroll - 2) {
+                activeLink = menuSections[menuSections.length - 1].link;
+            }
+
+            sectionLinks.forEach(link => {
+                link.classList.toggle('active', link === activeLink);
+            });
+        }
+
+        window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+        window.addEventListener('resize', updateNavbarOnScroll);
+        window.addEventListener('load', updateNavbarOnScroll);
+        updateNavbarOnScroll();
+
+          // Scroll to Top action
+          if (scrollTopBtn) {
+            scrollTopBtn.addEventListener('click', function () {
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+              });
+            });
+          }
+
+          // Close mobile navbar on nav-link click
+          const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+          const navbarCollapse = document.getElementById('navbarContent');
+          navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) {
+                  bsCollapse.hide();
+                }
+              }
+            });
+          });
+
+          // 3. PROJECT FILTERING (Vanilla JS, data-category)
+          const filterButtons = document.querySelectorAll('#projectFilterGroup .filter-btn');
+          const projectItems = document.querySelectorAll('.project-item');
+
+          filterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+              filterButtons.forEach(btn => btn.classList.remove('active'));
+              this.classList.add('active');
+
+              const filterValue = this.getAttribute('data-filter');
+
+              projectItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (filterValue === 'all' || itemCategory === filterValue) {
+                  item.style.display = 'block';
+                } else {
+                  item.style.display = 'none';
+                }
+              });
+            });
+          });
+
+          // 4. SCROLL REVEAL (IntersectionObserver)
+          const revealElements = document.querySelectorAll('.reveal-on-scroll');
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('revealed');
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, {
+              threshold: 0.12,
+              rootMargin: "0px 0px -40px 0px"
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+          } else {
+            // Fallback for older browsers
+            revealElements.forEach(el => el.classList.add('revealed'));
+          }
+
+          // 5. CONTACT FORM VALIDATION & DEMO SUBMISSION (HTML5 + Vanilla JS)
+                  const contactForm = document.getElementById('contactForm');
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (event) {
+            if (!contactForm.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+              contactForm.classList.add('was-validated');
+            }
+            // geçerliyse engelleme yok: form sunucuya POST edilir
+          });
+        }
+
+        });
+    </script>
+</body>
+</html>

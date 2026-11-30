@@ -1,0 +1,111 @@
+﻿.skill-admin {
+    --skill-purple: #5a3b99;
+    --skill-purple-dark: #442275;
+    --skill-border: #e8dff4;
+    --skill-soft: #f2eafd;
+    color: #29223a;
+}
+
+    .skill-admin.skill-form {
+        max-width: 880px;
+    }
+
+    .skill-admin .skill-banner {
+        padding: clamp(1rem, 3vw, 1.6rem);
+        border-radius: 1rem;
+        background: linear-gradient(115deg, #442275, #6544a7);
+        color: #f3eaff;
+    }
+
+    .skill-admin .skill-card {
+        min-width: 0;
+        padding: clamp(1rem, 3vw, 1.4rem);
+        border: 1px solid var(--skill-border);
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 .35rem 1rem #4422750c;
+        overflow-wrap: anywhere;
+    }
+
+    .skill-admin .skill-symbol {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: .7rem;
+        background: var(--skill-soft);
+        color: var(--skill-purple);
+        font-size: 1.15rem;
+    }
+
+        .skill-admin .skill-symbol.skill-symbol-banner {
+            background: #fff2;
+            color: #fff;
+        }
+
+        .skill-admin .skill-symbol.skill-symbol-blue {
+            background: #e8f1ff;
+            color: #235992;
+        }
+
+        .skill-admin .skill-symbol.skill-symbol-mint {
+            background: #e2f7ef;
+            color: #176447;
+        }
+
+    .skill-admin .skill-chip {
+        padding: .25rem .65rem;
+        border-radius: 1rem;
+        background: var(--skill-soft);
+        color: #4f3380;
+        font-size: .83rem;
+    }
+
+    .skill-admin .skill-description {
+        color: #564e68;
+        white-space: pre-wrap;
+    }
+
+    .skill-admin .skill-level {
+        font-size: .88rem;
+    }
+
+        .skill-admin .skill-level strong,
+        .skill-admin .skill-banner-button {
+            color: var(--skill-purple-dark);
+        }
+
+    .skill-admin .skill-progress {
+        height: .58rem;
+        background: #eee7f6;
+    }
+
+        .skill-admin .skill-progress .progress-bar {
+            background: linear-gradient(90deg, #6745ad, #9672d4);
+        }
+
+    .skill-admin .skill-button {
+        background: var(--skill-purple);
+        color: #fff;
+    }
+
+        .skill-admin .skill-button:hover {
+            background: var(--skill-purple-dark);
+            color: #fff;
+        }
+
+    .skill-admin .skill-button-outline {
+        border: 1px solid #ad9ac9;
+        color: var(--skill-purple-dark);
+    }
+
+        .skill-admin .skill-button-outline:hover {
+            background: var(--skill-soft);
+            color: var(--skill-purple-dark);
+        }
+
+    .skill-admin .form-control:focus {
+        border-color: #9672d4;
+        box-shadow: 0 0 0 .2rem #9672d433;
+    }
