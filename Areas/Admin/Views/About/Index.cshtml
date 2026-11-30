@@ -1,0 +1,172 @@
+﻿@model MyAcademy_PortfolioProject.Entities.About
+
+@{
+    ViewData["Title"] = "Hakkımda";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <style>
+        .profile-admin {
+            --profile-purple: #512e86;
+            --profile-lilac: #f2eafb;
+            --profile-border: #e9e0f3;
+        }
+
+            .profile-admin .profile-header {
+                border-radius: 1rem;
+                background: linear-gradient(115deg, #442275, #6847aa);
+                color: #f5ecff;
+            }
+
+            .profile-admin .profile-avatar {
+                display: inline-grid;
+                place-items: center;
+                flex-shrink: 0;
+                width: 3.5rem;
+                height: 3.5rem;
+                border: 1px solid #fff5;
+                border-radius: .9rem;
+                background: #fff2;
+                color: #fff;
+                font-size: 1.35rem;
+                font-weight: 700;
+            }
+
+            .profile-admin .profile-edit {
+                color: var(--profile-purple);
+                font-weight: 600;
+            }
+
+            .profile-admin .profile-card,
+            .profile-admin .profile-detail {
+                border: 1px solid var(--profile-border);
+                border-radius: 1rem;
+                background: #fff;
+                box-shadow: 0 .3rem 1rem #4422750d;
+                overflow-wrap: anywhere;
+            }
+
+            .profile-admin .profile-detail {
+                display: flex;
+                align-items: flex-start;
+                gap: .85rem;
+                height: 100%;
+                padding: 1rem;
+            }
+
+            .profile-admin .profile-icon {
+                display: inline-grid;
+                place-items: center;
+                flex-shrink: 0;
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: .7rem;
+                background: var(--profile-lilac);
+                color: var(--profile-purple);
+            }
+
+            .profile-admin .profile-icon-specialty {
+                background: #e5f5ed;
+                color: #165f42;
+            }
+
+            .profile-admin .profile-icon-email {
+                background: #fff0e6;
+                color: #884318;
+            }
+
+            .profile-admin .profile-description {
+                color: #51475f;
+                line-height: 1.75;
+                white-space: pre-wrap;
+            }
+    </style>
+}
+
+<section class="profile-admin" aria-label="Hakkımda bilgileri">
+    @if (TempData["AboutSuccess"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+
+    @if (Model is null)
+    {
+        <div class="profile-card p-4 text-secondary">Henüz Hakkımda bilgisi eklenmemiş.</div>
+    }
+    else
+    {
+        var fullName = Model.NameSurname?.Trim();
+        var initial = string.IsNullOrEmpty(fullName) ? "?" : fullName.Substring(0, 1);
+        var rawStatus = Convert.ToString(Model.OpenToWork);
+        var isBooleanStatus = bool.TryParse(rawStatus, out var openToWork);
+        var workStatus = isBooleanStatus
+        ? (openToWork ? "İş fırsatlarına açık" : "İş fırsatlarına kapalı")
+        : rawStatus;
+        var statusClass = isBooleanStatus && openToWork
+        ? "bg-success-subtle text-success-emphasis"
+        : "bg-light text-dark";
+
+        <header class="profile-header p-4 mb-4 d-flex flex-wrap
+                           align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-start gap-3 text-break">
+                <span class="profile-avatar" aria-hidden="true">@initial</span>
+                <div>
+                    <h2 class="h4 fw-bold text-white mb-1">@Model.NameSurname</h2>
+                    <p class="mb-2">@Model.JobTitle</p>
+
+                    @if (!string.IsNullOrWhiteSpace(workStatus))
+                    {
+                        <span class="badge rounded-pill px-3 py-2 @statusClass">
+                            @workStatus
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <a asp-area="Admin" asp-controller="About" asp-action="Edit"
+               asp-route-id="@Model.AboutId" class="btn btn-light profile-edit">
+                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Bilgileri Düzenle
+            </a>
+        </header>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="profile-detail">
+                    <span class="profile-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="small text-secondary">Konum</div>
+                        <div class="fw-semibold">@Model.Location</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="profile-detail">
+                    <span class="profile-icon profile-icon-specialty"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="small text-secondary">Uzmanlık</div>
+                        <div class="fw-semibold">@Model.Expert</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="profile-detail">
+                    <span class="profile-icon profile-icon-email"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="small text-secondary">E-posta</div>
+                        <div class="fw-semibold">@Model.Email</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="profile-card p-4">
+            <h3 class="h6 d-flex align-items-center gap-2 fw-bold mb-3">
+                <i class="bi bi-card-text" aria-hidden="true"></i> Profil Açıklaması
+            </h3>
+            <p class="profile-description mb-0">@Model.Description</p>
+        </article>
+    }
+</section>

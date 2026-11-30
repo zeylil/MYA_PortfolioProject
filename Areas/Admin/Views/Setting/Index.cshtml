@@ -1,0 +1,126 @@
+﻿@model MyAcademy_PortfolioProject.Models.SettingsPageModel
+
+@{
+    ViewData["Title"] = "Ayarlar";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-settings.css")" />
+}
+
+<section class="settings-admin">
+    <header class="settings-banner d-flex align-items-center gap-3 p-4 mb-4">
+        <span class="settings-icon" aria-hidden="true"><i class="bi bi-gear"></i></span>
+        <h2 class="h4 fw-bold text-white mb-0">Portfolyo Ayarları</h2>
+    </header>
+
+    @if (TempData["SettingsSuccess"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <form asp-area="Admin" asp-controller="Setting" asp-action="SaveContact"
+                  method="post" class="settings-card h-100">
+                <h3 class="h6 fw-bold d-flex align-items-center gap-2 mb-3">
+                    <span class="settings-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                    İletişim ve Sosyal Medya
+                </h3>
+                <div class="mb-3">
+                    <label asp-for="Contact.Email" class="form-label">E-posta</label>
+                    <input asp-for="Contact.Email" type="email" class="form-control" required />
+                    <span asp-validation-for="Contact.Email" class="small text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Contact.Location" class="form-label">Konum</label>
+                    <input asp-for="Contact.Location" class="form-control" required />
+                    <span asp-validation-for="Contact.Location" class="small text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Contact.Github" class="form-label">GitHub</label>
+                    <input asp-for="Contact.Github" type="url" class="form-control" placeholder="https://github.com/..." />
+                    <span asp-validation-for="Contact.Github" class="small text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Contact.Linkedln" class="form-label">LinkedIn</label>
+                    <input asp-for="Contact.Linkedln" type="url" class="form-control" placeholder="https://www.linkedin.com/in/..." />
+                    <span asp-validation-for="Contact.Linkedln" class="small text-danger"></span>
+                </div>
+                <button type="submit" class="btn settings-save mt-auto">İletişim Bilgilerini Kaydet</button>
+            </form>
+        </div>
+
+        <div class="col-lg-6">
+            <form asp-area="Admin" asp-controller="Setting" asp-action="SaveSite"
+                  method="post" class="settings-card h-100">
+                <h3 class="h6 fw-bold d-flex align-items-center gap-2 mb-3">
+                    <span class="settings-icon" aria-hidden="true"><i class="bi bi-window"></i></span>
+                    Site Bilgileri
+                </h3>
+                <div class="mb-3">
+                    <label asp-for="Site.SiteTitle" class="form-label">Tarayıcı Sekmesi Başlığı</label>
+                    <input asp-for="Site.SiteTitle" class="form-control" maxlength="120" required />
+                    <span asp-validation-for="Site.SiteTitle" class="small text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Site.BrandName" class="form-label">Menüdeki Marka Adı</label>
+                    <input asp-for="Site.BrandName" class="form-control" maxlength="60" required />
+                    <span asp-validation-for="Site.BrandName" class="small text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Site.FooterDescription" class="form-label">Alt Bilgi Açıklaması</label>
+                    <textarea asp-for="Site.FooterDescription" class="form-control" rows="3" maxlength="240" required></textarea>
+                    <span asp-validation-for="Site.FooterDescription" class="small text-danger"></span>
+                </div>
+                <button type="submit" class="btn settings-save mt-auto">Site Bilgilerini Kaydet</button>
+            </form>
+        </div>
+
+        <div class="col-lg-6">
+            <form asp-area="Admin" asp-controller="Setting" asp-action="SaveProfilePhoto"
+                  method="post" enctype="multipart/form-data" class="settings-card h-100">
+                <h3 class="h6 fw-bold d-flex align-items-center gap-2 mb-3">
+                    <span class="settings-icon settings-icon-mint" aria-hidden="true"><i class="bi bi-person-bounding-box"></i></span>
+                    Profil Fotoğrafı
+                </h3>
+                @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+                {
+                    <img src="@Url.Content(Model.ProfileImageUrl)" class="settings-photo mb-3"
+                         alt="Ana sayfadaki mevcut profil fotoğrafı" width="96" height="96" />
+                }
+                <div class="mb-3">
+                    <label for="settingsPhoto" class="form-label">Yeni Fotoğraf Seç</label>
+                    <input type="file" id="settingsPhoto" name="photo" class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp" aria-describedby="settingsPhotoHelp" required />
+                    <div id="settingsPhotoHelp" class="form-text">JPG, PNG veya WebP · En fazla 5 MB</div>
+                    @Html.ValidationMessage("photo", null, new { @class = "small text-danger" })
+                </div>
+                <button type="submit" class="btn settings-save mt-auto">Fotoğrafı Kaydet</button>
+            </form>
+        </div>
+
+        <div class="col-lg-6">
+            <form asp-area="Admin" asp-controller="Setting" asp-action="SaveCv"
+                  method="post" enctype="multipart/form-data" class="settings-card h-100">
+                <h3 class="h6 fw-bold d-flex align-items-center gap-2 mb-3">
+                    <span class="settings-icon settings-icon-peach" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+                    CV Dosyası
+                </h3>
+                <a href="@Url.Content(Model.CvPath)" class="settings-document mb-3"
+                   target="_blank" rel="noopener noreferrer">
+                    Mevcut CV’yi Görüntüle <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                </a>
+                <div class="mb-3">
+                    <label for="settingsCv" class="form-label">Yeni CV Seç</label>
+                    <input type="file" id="settingsCv" name="cv" class="form-control"
+                           accept=".pdf,application/pdf" aria-describedby="settingsCvHelp" required />
+                    <div id="settingsCvHelp" class="form-text">PDF · En fazla 10 MB</div>
+                    @Html.ValidationMessage("cv", null, new { @class = "small text-danger" })
+                </div>
+                <button type="submit" class="btn settings-save mt-auto">CV’yi Kaydet</button>
+            </form>
+        </div>
+    </div>
+</section>

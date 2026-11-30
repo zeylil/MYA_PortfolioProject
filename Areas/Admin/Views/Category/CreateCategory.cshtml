@@ -1,0 +1,60 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Category
+
+@{
+    ViewData["Title"] = "Kategori Ekle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-forms.css" asp-append-version="true" />
+}
+
+<div class="form-card">
+    <form asp-area="Admin"
+          asp-controller="Category"
+          asp-action="CreateCategory"
+          method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon">
+                <i class="bi bi-tag" aria-hidden="true"></i>
+            </div>
+            <h5 class="mb-0 fw-bold">Yeni Kategori</h5>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="CategoryName" class="form-label">
+                        Kategori Adı <span class="req">*</span>
+                    </label>
+
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-tag" aria-hidden="true"></i>
+                        <input asp-for="CategoryName"
+                               class="form-control"
+                               placeholder="Örn. Web Uygulamaları"
+                               required />
+                    </div>
+
+                    <span asp-validation-for="CategoryName"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin"
+               asp-controller="Category"
+               asp-action="CategoryList"
+               class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Vazgeç
+            </a>
+
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Kategori Ekle
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,63 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Certificate
+
+@{
+    var isEditing = Model.CertificateId > 0;
+    var action = isEditing ? "UpdateCertificate" : "CreateCertificate";
+    var title = isEditing ? "Sertifikayı Düzenle" : "Yeni Sertifika Ekle";
+    int? routeId = isEditing ? Model.CertificateId : null;
+
+    ViewData["Title"] = title;
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-certificates.css")" />
+}
+
+<div class="certificate-admin certificate-form">
+    <div class="certificate-banner d-flex align-items-center gap-3 mb-4">
+        <span class="certificate-icon" aria-hidden="true"><i class="bi bi-award"></i></span>
+        <h2 class="h4 fw-bold text-white mb-0">@title</h2>
+    </div>
+
+    <form asp-area="Admin" asp-controller="Certificate" asp-action="@action"
+          asp-route-id="@routeId" method="post" class="certificate-card">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Title" class="form-label fw-semibold">Sertifika Adı</label>
+                <input asp-for="Title" class="form-control" placeholder="Örn. SQL Veri Tabanı Programlama" required />
+                <span asp-validation-for="Title" class="small text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Year" class="form-label fw-semibold">Yıl</label>
+                <input asp-for="Year" type="number" min="1900" max="@DateTime.Today.Year"
+                       step="1" class="form-control" required />
+                <span asp-validation-for="Year" class="small text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Issuer" class="form-label fw-semibold">Veren Kurum / Eğitmen</label>
+                <input asp-for="Issuer" class="form-control" placeholder="Örn. Cisco veya BTK Akademi" required />
+                <span asp-validation-for="Issuer" class="small text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="CertificateUrl" class="form-label fw-semibold">Belge Bağlantısı</label>
+                <input asp-for="CertificateUrl" type="url" class="form-control"
+                       placeholder="https://..." aria-describedby="certificateUrlHelp" />
+                <div id="certificateUrlHelp" class="form-text">
+                    Belgeyi açan tam adresi gir. Bağlantın yoksa alanı boş bırakabilirsin.
+                </div>
+                <span asp-validation-for="CertificateUrl" class="small text-danger"></span>
+            </div>
+        </div>
+
+        <div class="border-top mt-4 pt-3 d-flex flex-wrap justify-content-end gap-2">
+            <a asp-area="Admin" asp-controller="Certificate" asp-action="Index"
+               class="btn btn-outline-secondary">Vazgeç</a>
+            <button type="submit" class="btn certificate-save">
+                <i class="bi bi-check2 me-1" aria-hidden="true"></i>Kaydet
+            </button>
+        </div>
+    </form>
+</div>

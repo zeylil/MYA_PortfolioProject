@@ -1,0 +1,78 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Project
+
+@{
+    ViewData["Title"] = "Proje Oluştur";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+}
+
+
+<form asp-area="Admin"
+      asp-controller="Project"
+      asp-action="CreateProject"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Proje Adı</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Açıklama</label>
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Proje açıklamasını giriniz"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GithubUrl" class="form-label">GitHub bağlantısı</label>
+        <input asp-for="GithubUrl"
+               class="form-control"
+               placeholder="https://github.com/..." />
+        <span asp-validation-for="GithubUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CoverImageFile" class="form-label">Kapak Görseli</label>
+        <input asp-for="CoverImageFile"
+               type="file"
+               accept="image/*"
+               class="form-control" />
+        <span asp-validation-for="CoverImageFile" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Kategori</label>
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories"
+                class="form-select">
+            <option value="">Kategori seçiniz</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Technologies" class="form-label">Kullanılan Teknolojiler</label>
+        <input asp-for="Technologies"
+               class="form-control"
+               placeholder="Örnek: ASP.NET Core, EF Core, SQL Server" />
+        <div class="form-text">Teknolojileri virgülle ayırarak yaz.</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-success">
+            Projeyi Kaydet
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="Project"
+           asp-action="ProjectList"
+           class="btn btn-outline-secondary">
+            İptal
+        </a>
+    </div>
+</form>

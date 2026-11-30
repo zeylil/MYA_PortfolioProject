@@ -1,0 +1,56 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Skills
+
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label fw-semibold">Yetenek Grubu</label>
+        <input asp-for="Title" class="form-control" placeholder="Örn. Backend Development" required />
+        <span asp-validation-for="Title" class="small text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Proficiency" class="form-label fw-semibold">Yetkinlik Seviyesi (%)</label>
+        <input asp-for="Proficiency" type="number" min="0" max="100" step="1"
+               class="form-control" placeholder="Örn. 85" aria-describedby="skillLevelHelp" />
+        <div id="skillLevelHelp" class="form-text">0–100 arasında bir sayı gir.</div>
+        <span asp-validation-for="Proficiency" class="small text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label fw-semibold">Açıklama</label>
+        <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+        <span asp-validation-for="Description" class="small text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Items" class="form-label fw-semibold">Teknolojiler</label>
+        <input asp-for="Items" class="form-control" placeholder="Örn. C#, ASP.NET Core, EF Core"
+               required aria-describedby="skillItemsHelp" />
+        <div id="skillItemsHelp" class="form-text">Teknolojileri virgülle ayır.</div>
+        <span asp-validation-for="Items" class="small text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Icon" class="form-label fw-semibold">Bootstrap İkonu</label>
+        <input asp-for="Icon" class="form-control" list="skillIconOptions" placeholder="bi-code-slash" />
+        <datalist id="skillIconOptions">
+            <option value="bi-code-slash"></option>
+            <option value="bi-hdd-network"></option>
+            <option value="bi-browser-chrome"></option>
+            <option value="bi-database"></option>
+        </datalist>
+        <span asp-validation-for="Icon" class="small text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="IconColor" class="form-label fw-semibold">İkon Rengi</label>
+        <input asp-for="IconColor" class="form-control" list="skillColorOptions" placeholder="bg-icon-purple" />
+        <datalist id="skillColorOptions">
+            <option value="bg-icon-purple">Mor</option>
+            <option value="bg-icon-blue">Mavi</option>
+            <option value="bg-icon-mint">Mint yeşili</option>
+        </datalist>
+        <span asp-validation-for="IconColor" class="small text-danger"></span>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Message
+
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h5 mb-3">@Model.Subject</h2>
+
+        <p class="mb-1"><strong>Gönderen:</strong> @Model.NameSurname</p>
+        <p class="mb-1"><strong>E-posta:</strong> @Model.Email</p>
+        <p><strong>Tarih:</strong> @Model.SendDate.ToString("dd MMM yyyy HH:mm")</p>
+
+        <hr />
+
+        <div class="text-break" style="white-space: pre-wrap;">@Model.MessageDetail</div>
+    </div>
+</div>
+
+<a asp-area="Admin"
+   asp-controller="Message"
+   asp-action="MessageList"
+   class="btn btn-outline-secondary mt-3">
+    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Mesaj Listesine Dön
+</a>

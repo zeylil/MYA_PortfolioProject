@@ -1,0 +1,190 @@
+﻿@using System.Linq
+@model MyAcademy_PortfolioProject.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    var stats = new[]
+    {
+        (Label: "Toplam Proje", Value: Model.TotalProjects, Icon: "bi-grid", Color: "dash-purple"),
+        (Label: "Aktif Proje", Value: Model.ActiveProjects, Icon: "bi-check-circle", Color: "dash-mint"),
+        (Label: "Yetenek", Value: Model.TotalSkills, Icon: "bi-code-slash", Color: "dash-purple"),
+        (Label: "Deneyim", Value: Model.TotalExperiences, Icon: "bi-briefcase", Color: "dash-blue"),
+        (Label: "Eğitim", Value: Model.TotalEducations, Icon: "bi-mortarboard", Color: "dash-purple"),
+        (Label: "Toplam Mesaj", Value: Model.TotalMessages, Icon: "bi-envelope", Color: "dash-blue"),
+        (Label: "Okunmamış Mesaj", Value: Model.UnreadMessages, Icon: "bi-envelope-exclamation", Color: "dash-amber")
+    };
+
+    var readCount = Model.TotalMessages - Model.UnreadMessages;
+    var readPercent = Model.TotalMessages == 0 ? 0 : (int)Math.Round(readCount * 100.0 / Model.TotalMessages);
+
+    var maxCategoryCount = Model.Categories.Count == 0
+        ? 0
+        : Model.Categories.Max(category => category.ProjectCount);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-dashboard.css")" />
+}
+
+<section class="portfolio-dashboard">
+    <header class="dashboard-banner d-flex flex-wrap align-items-center justify-content-between gap-3 p-4 mb-4">
+        <div>
+            <h2 class="h4 fw-bold text-white mb-1">Portfolyo Özeti</h2>
+            <p class="mb-0">Projelerini ve gelen mesajlarını takip et.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Project" asp-action="CreateProject" class="btn btn-light dashboard-banner-link">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Yeni Proje Ekle
+        </a>
+    </header>
+
+    <div class="dashboard-stats mb-4">
+        @foreach (var stat in stats)
+        {
+            <div class="dashboard-panel d-flex align-items-center gap-3 p-3">
+                <span class="dashboard-icon @stat.Color" aria-hidden="true"><i class="bi @stat.Icon"></i></span>
+                <div>
+                    <div class="small text-secondary">@stat.Label</div>
+                    <strong class="fs-4">@stat.Value</strong>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-7">
+            <div class="dashboard-panel p-3 p-lg-4 h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h3 class="h5 fw-bold mb-0">Son 5 Mesaj</h3>
+                    <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="dashboard-link small">
+                        Tüm mesajlar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="mb-3">
+                    <div class="small text-secondary d-flex justify-content-between gap-2 mb-1">
+                        <span>Okunan mesaj: @readCount / @Model.TotalMessages</span>
+                        <strong>@($"%{readPercent}")</strong>
+                    </div>
+                    <div class="dashboard-bar-track" aria-hidden="true">
+                        <div class="dashboard-bar" style="width: @(readPercent)%"></div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle dashboard-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Gönderen</th>
+                                <th scope="col">Konu</th>
+                                <th scope="col">Tarih</th>
+                                <th scope="col">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var message in Model.RecentMessages)
+                            {
+                                <tr>
+                                    <td class="text-break">@message.Sender</td>
+                                    <td>
+                                        <a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+                                           asp-route-openId="@message.Id" class="dashboard-link text-break">
+                                            @(string.IsNullOrWhiteSpace(message.Subject) ? "Mesajı Aç" : message.Subject)
+                                        </a>
+                                    </td>
+                                    <td class="text-nowrap">@message.SentAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td>
+                                        <span class="dashboard-badge @(message.IsRead ? "dash-mint" : "dash-amber")">
+                                            @(message.IsRead ? "Okundu" : "Okunmadı")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                            @if (Model.RecentMessages.Count == 0)
+                            {
+                                <tr><td colspan="4" class="text-secondary text-center py-4">Henüz mesaj yok.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-5">
+            <div class="dashboard-panel p-3 p-lg-4 h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h3 class="h5 fw-bold mb-0">Son 3 Proje</h3>
+                    <a asp-area="Admin" asp-controller="Project" asp-action="ProjectList" class="dashboard-link small">
+                        Tüm projeler <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                @if (Model.RecentProjects.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Henüz proje yok.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var project in Model.RecentProjects)
+                        {
+                            <li class="list-group-item px-0 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div>
+                                    <div class="fw-semibold text-break">@project.Title</div>
+                                    <div class="small text-secondary text-break">@(project.CategoryName ?? "Kategorisiz")</div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="dashboard-badge @(project.IsActive ? "dash-mint" : "dash-amber")">
+                                        @(project.IsActive ? "Aktif" : "Pasif")
+                                    </span>
+                                    <a asp-area="Admin" asp-controller="Project" asp-action="UpdateProject"
+                                       asp-route-id="@project.Id" class="btn btn-sm dashboard-button">
+                                        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Düzenle
+                                    </a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="dashboard-panel p-3 p-lg-4 h-100">
+                <h3 class="h5 fw-bold mb-3">Kategori Özeti</h3>
+                @if (Model.Categories.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Henüz kategori yok.</p>
+                }
+
+                @foreach (var category in Model.Categories)
+                {
+                    var width = maxCategoryCount == 0 ? 0 : (int)Math.Round(category.ProjectCount * 100.0 / maxCategoryCount);
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between gap-2 small mb-1">
+                            <span class="text-break">@category.Name</span>
+                            <strong>@category.ProjectCount</strong>
+                        </div>
+                        <div class="dashboard-bar-track" aria-hidden="true">
+                            <div class="dashboard-bar" style="width: @(width)%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="dashboard-panel p-3 p-lg-4 h-100">
+                <h3 class="h5 fw-bold mb-3">Hızlı İşlemler</h3>
+                <div class="d-grid gap-2">
+                    <a asp-area="Admin" asp-controller="Project" asp-action="CreateProject"
+                       class="dashboard-shortcut"><i class="bi bi-plus-circle" aria-hidden="true"></i> Yeni proje ekle</a>
+                    <a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+                       class="dashboard-shortcut"><i class="bi bi-envelope" aria-hidden="true"></i> Mesajları görüntüle</a>
+                    <a asp-area="" asp-controller="Default" asp-action="Index" target="_blank" rel="noopener noreferrer"
+                       class="dashboard-shortcut"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Portfolyoyu aç</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

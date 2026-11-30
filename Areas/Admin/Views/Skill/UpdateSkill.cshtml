@@ -1,0 +1,30 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Skills
+
+@{
+    ViewData["Title"] = "Yetenek Düzenle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-skills.css")" />
+}
+
+<div class="skill-admin skill-form">
+    <div class="skill-banner d-flex align-items-center gap-3 mb-3">
+        <span class="skill-symbol skill-symbol-banner" aria-hidden="true"><i class="bi bi-pencil-square"></i></span>
+        <h2 class="h4 text-white fw-bold mb-0">Yetenek Düzenle</h2>
+    </div>
+
+    <form asp-area="Admin" asp-controller="Skill" asp-action="UpdateSkill"
+          asp-route-id="@Model.SkillId" method="post" class="skill-card">
+        @await Html.PartialAsync("_SkillFields", Model)
+
+        <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-3 mt-4">
+            <a asp-area="Admin" asp-controller="Skill" asp-action="Index"
+               class="btn btn-outline-secondary">Vazgeç</a>
+            <button type="submit" class="btn skill-button">
+                <i class="bi bi-check2 me-1" aria-hidden="true"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+    </form>
+</div>

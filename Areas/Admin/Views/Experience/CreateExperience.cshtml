@@ -1,0 +1,87 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Experience
+
+@{
+    ViewData["Title"] = "Yeni Deneyim Ekle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card border-0 rounded-4 shadow-sm overflow-hidden"
+     style="max-width: 960px;">
+
+    <div class="d-flex align-items-center gap-3 px-4 py-4"
+         style="background: linear-gradient(120deg, #eee6ff, #f8f4ff);">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 fs-5"
+              style="width: 48px; height: 48px; background: #ddd0fa; color: #51318e;">
+            <i class="bi bi-briefcase" aria-hidden="true"></i>
+        </span>
+
+        <div>
+            <h2 class="h5 fw-bold mb-1" style="color: #432675;">Yeni Deneyim Ekle</h2>
+            <p class="text-secondary small mb-0">
+                Portfolyonda göstermek istediğin iş, staj veya eğitim deneyimini ekle.
+            </p>
+        </div>
+    </div>
+
+    <form method="post">
+        <div class="p-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label fw-semibold">Pozisyon / Başlık</label>
+                    <input asp-for="Title" class="form-control rounded-3"
+                           placeholder="Örn. Yazılım Geliştirme Stajyeri" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="CompanyName" class="form-label fw-semibold">Şirket / Kurum</label>
+                    <input asp-for="CompanyName" class="form-control rounded-3"
+                           placeholder="Örn. Kurum adı" />
+                    <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="SideTitle" class="form-label fw-semibold">Alt Başlık</label>
+                    <input asp-for="SideTitle" class="form-control rounded-3"
+                           placeholder="Örn. Hastane otomasyon sistemi" />
+                    <span asp-validation-for="SideTitle" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Duration" class="form-label fw-semibold">Çalışma Dönemi</label>
+                    <input asp-for="Duration" class="form-control rounded-3"
+                           placeholder="Örn. Temmuz–Ağustos 2026" />
+                    <span asp-validation-for="Duration" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="WorkType" class="form-label fw-semibold">Çalışma Türü</label>
+                    <input asp-for="WorkType" class="form-control rounded-3"
+                           placeholder="Örn. Staj" />
+                    <span asp-validation-for="WorkType" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold">Açıklama</label>
+                    <textarea asp-for="Description" class="form-control rounded-3" rows="5"
+                              placeholder="Bu deneyimde yaptığın çalışmaları ve kullandığın teknolojileri anlat."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-end gap-2 border-top px-4 py-3"
+             style="background: #faf8fe;">
+            <a asp-area="Admin" asp-controller="Experience" asp-action="ExperienceList"
+               class="btn btn-outline-secondary rounded-3">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Vazgeç
+            </a>
+
+            <button type="submit" class="btn btn-primary rounded-3">
+                <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Deneyimi Kaydet
+            </button>
+        </div>
+    </form>
+</div>

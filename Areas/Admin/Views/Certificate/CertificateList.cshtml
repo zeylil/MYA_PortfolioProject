@@ -1,0 +1,124 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Certificate>
+
+@{
+    ViewData["Title"] = "Sertifika Yönetimi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-certificates.css")" />
+}
+
+<div class="certificate-admin">
+    <div class="certificate-banner d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <span class="certificate-icon" aria-hidden="true"><i class="bi bi-patch-check"></i></span>
+            <div>
+                <h2 class="h4 fw-bold text-white mb-1">Sertifikalarım</h2>
+                <p class="mb-0">@Model.Count sertifika</p>
+            </div>
+        </div>
+
+        <a asp-area="Admin" asp-controller="Certificate" asp-action="CreateCertificate"
+           class="btn btn-light certificate-banner-link">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Yeni Sertifika Ekle
+        </a>
+    </div>
+
+    @if (TempData["CertificateSuccess"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="certificate-card">Henüz sertifika eklenmedi.</div>
+    }
+
+    <div class="row g-3">
+        @foreach (var certificate in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <article class="certificate-card h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="certificate-icon" aria-hidden="true"><i class="bi bi-award"></i></span>
+                        <span class="badge rounded-pill certificate-year">@certificate.Year</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-1">@certificate.Title</h3>
+                    <p class="certificate-issuer mb-3">
+                        <i class="bi bi-building me-1" aria-hidden="true"></i>@certificate.Issuer
+                    </p>
+
+                    <div class="mt-auto">
+                        @if (Uri.TryCreate(certificate.CertificateUrl, UriKind.Absolute, out var uri) &&
+                                            (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp) &&
+                                            !string.IsNullOrEmpty(uri.Host))
+                        {
+                            <a href="@uri.AbsoluteUri" target="_blank" rel="noopener noreferrer"
+                               class="certificate-document-link">
+                                Sertifikayı Görüntüle <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="small text-secondary">Belge bağlantısı yok.</span>
+                        }
+
+                        <div class="border-top mt-3 pt-3 d-flex flex-wrap gap-2">
+                            <a asp-area="Admin" asp-controller="Certificate" asp-action="UpdateCertificate"
+                               asp-route-id="@certificate.CertificateId" class="btn btn-sm certificate-edit">
+                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Düzenle
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                    data-bs-toggle="modal" data-bs-target="#certificateDeleteModal"
+                                    data-certificate-id="@certificate.CertificateId"
+                                    data-certificate-title="@certificate.Title">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i>Sil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="certificateDeleteModal" tabindex="-1"
+     aria-labelledby="certificateDeleteTitle" aria-describedby="certificateDeletePrompt" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-area="Admin" asp-controller="Certificate" asp-action="DeleteCertificate"
+              method="post" class="modal-content">
+            <input type="hidden" name="id" id="certificateDeleteId" />
+
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="certificateDeleteTitle">Sertifikayı Sil</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body" id="certificateDeletePrompt">
+                <strong id="certificateDeleteName"></strong> kaydını silmeyi onaylıyor musunuz?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-danger" id="certificateDeleteConfirm" disabled>Sertifikayı Sil</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const modal = document.getElementById('certificateDeleteModal');
+
+            modal.addEventListener('show.bs.modal', event => {
+                const data = event.relatedTarget?.dataset;
+                const id = data?.certificateId ?? '';
+
+                document.getElementById('certificateDeleteId').value = id;
+                document.getElementById('certificateDeleteName').textContent = data?.certificateTitle ?? '';
+                document.getElementById('certificateDeleteConfirm').disabled = !id;
+            });
+        })();
+    </script>
+}
+

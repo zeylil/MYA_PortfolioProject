@@ -1,0 +1,293 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Education>
+
+@{
+    ViewData["Title"] = "Eğitim Yönetimi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    string status = ViewBag.Status ?? "all";
+    string sort = ViewBag.Sort ?? "newest";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-education.css")" />
+}
+
+<section class="education-admin">
+    <div class="education-banner p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+            <h2 class="h4 fw-bold text-white mb-1">
+                <i class="bi bi-mortarboard me-2" aria-hidden="true"></i>Eğitim Hayatım
+            </h2>
+            <p class="mb-0">Portfolyonda gösterilen eğitimleri yönet.</p>
+        </div>
+
+        <button type="button" class="btn btn-light education-add"
+                data-bs-toggle="modal" data-bs-target="#educationFormModal">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Yeni Eğitim Ekle
+        </button>
+    </div>
+
+    @if (TempData["EducationSuccess"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+
+    @if (TempData["EducationError"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="education-stat education-stat-total">
+                <span class="education-stat-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                <div>
+                    <div class="education-stat-label">Toplam Eğitim</div>
+                    <strong class="fs-4" style="color: #6847b8;">@ViewBag.TotalCount</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="education-stat education-stat-active">
+                <span class="education-stat-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
+                <div>
+                    <div class="education-stat-label">Aktif</div>
+                    <strong class="fs-4 text-success">@ViewBag.PublishedCount</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="education-stat education-stat-inactive">
+                <span class="education-stat-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+                <div>
+                    <div class="education-stat-label">Pasif</div>
+                    <strong class="fs-4 text-secondary">@ViewBag.HiddenCount</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="education-panel p-3 p-lg-4">
+        <form asp-area="Admin" asp-controller="Education" asp-action="Index"
+              method="get" class="row g-2 align-items-end mb-3">
+
+            <div class="col-md">
+                <label for="educationSearch" class="form-label">Eğitim ara</label>
+                <input id="educationSearch" name="search" value="@ViewBag.Search"
+                       class="form-control" placeholder="Program veya kurum adı" />
+            </div>
+
+            <div class="col-md-auto">
+                <label for="educationStatus" class="form-label">Yayın durumu</label>
+                <select id="educationStatus" name="status" class="form-select">
+                    <option value="all" selected="@(status == "all")">Tümü</option>
+                    <option value="published" selected="@(status == "published")">Aktif</option>
+                    <option value="hidden" selected="@(status == "hidden")">Pasif</option>
+                </select>
+            </div>
+
+            <div class="col-md-auto">
+                <label for="educationSort" class="form-label">Sıralama</label>
+                <select id="educationSort" name="sort" class="form-select">
+                    <option value="newest" selected="@(sort == "newest")">Başlangıç tarihi (en yeni)</option>
+                    <option value="oldest" selected="@(sort == "oldest")">Başlangıç tarihi (en eski)</option>
+                    <option value="title" selected="@(sort == "title")">Program (A–Z)</option>
+                </select>
+            </div>
+
+            <div class="col-md-auto d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Uygula</button>
+                <a asp-area="Admin" asp-controller="Education" asp-action="Index"
+                   class="btn btn-outline-secondary">Temizle</a>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 education-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Program</th>
+                        <th scope="col">Kurum / Konum</th>
+                        <th scope="col">Başlangıç / Dönem</th>
+                        <th scope="col">Açıklama</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var icon = string.IsNullOrWhiteSpace(item.Icon) ? "bi-mortarboard" : item.Icon;
+
+                        <tr>
+                            <td>
+                                <i class="bi @icon me-1" style="color: #6847b8;" aria-hidden="true"></i>
+                                <strong>@item.Title</strong>
+                            </td>
+                            <td>
+                                <div>@item.SubTitle</div>
+                                <small class="text-secondary">@item.Location</small>
+                            </td>
+                            <td class="text-nowrap">
+                                <div class="fw-semibold">@($"{item.StartDate:dd.MM.yyyy}")</div>
+                                <small class="text-secondary">@item.Duration</small>
+                            </td>
+                            <td class="education-description text-secondary text-break">@item.Description</td>
+                            <td>
+                                <span class="education-status @(item.IsActive ? "education-status-active" : "education-status-inactive")">
+                                    <i class="bi @(item.IsActive ? "bi-check-circle" : "bi-dash-circle")" aria-hidden="true"></i>
+                                    @(item.IsActive ? "Aktif" : "Pasif")
+                                </span>
+                            </td>
+                            <td class="text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-primary"
+                                        data-bs-toggle="modal" data-bs-target="#educationFormModal"
+                                        data-id="@item.EducationId" data-title="@item.Title"
+                                        data-sub-title="@item.SubTitle" data-location="@item.Location"
+                                        data-duration="@item.Duration" data-start-date="@($"{item.StartDate:yyyy-MM-dd}")"
+                                        data-description="@item.Description" data-tags="@item.Tags"
+                                        data-icon="@item.Icon"
+                                        data-published="@(item.IsActive ? "true" : "false")">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Düzenle
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#educationDeleteModal"
+                                        data-id="@item.EducationId" data-title="@item.Title">
+                                    <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                </button>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-secondary py-4">
+                                Gösterilecek eğitim kaydı yok.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<div class="modal fade" id="educationFormModal" tabindex="-1"
+     aria-labelledby="educationFormTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <form asp-area="Admin" asp-controller="Education" asp-action="Save"
+              method="post" class="modal-content">
+
+            <input type="hidden" name="id" value="0" />
+
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="educationFormTitle">Yeni Eğitim Ekle</h2>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="eduTitle" class="form-label">Program</label>
+                        <input id="eduTitle" name="title" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="eduSchool" class="form-label">Kurum</label>
+                        <input id="eduSchool" name="subTitle" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="eduStartDate" class="form-label">Başlangıç tarihi</label>
+                        <input id="eduStartDate" name="startDate" type="date" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="eduDuration" class="form-label">Görünen dönem</label>
+                        <input id="eduDuration" name="duration" class="form-control"
+                               placeholder="Örn. 2022–2026" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="eduLocation" class="form-label">Konum</label>
+                        <input id="eduLocation" name="location" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label for="eduDescription" class="form-label">Açıklama</label>
+                        <textarea id="eduDescription" name="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="col-md-8">
+                        <label for="eduTags" class="form-label">Etiketler</label>
+                        <input id="eduTags" name="tags" class="form-control" placeholder="Örn. C#, SQL Server" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="eduIcon" class="form-label">İkon</label>
+                        <input id="eduIcon" name="icon" class="form-control" placeholder="bi-mortarboard" />
+                    </div>
+                    <div class="col-12 form-check form-switch ms-2">
+                        <input id="eduPublished" name="isPublished" type="checkbox"
+                               value="true" class="form-check-input" checked />
+                        <label for="eduPublished" class="form-check-label">Portfolyoda göster</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="educationDeleteModal" tabindex="-1"
+     aria-labelledby="educationDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-area="Admin" asp-controller="Education" asp-action="Delete"
+              method="post" class="modal-content">
+            <input type="hidden" name="id" />
+
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="educationDeleteTitle">Eğitimi Sil</h2>
+            </div>
+            <div class="modal-body">
+                <strong id="educationDeleteName"></strong> kaydını silmek istediğinizden emin misiniz?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-danger">Eğitimi Sil</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const educationFormModal = document.getElementById('educationFormModal');
+
+        educationFormModal.addEventListener('show.bs.modal', event => {
+            const data = event.relatedTarget.dataset;
+            const fields = educationFormModal.querySelector('form').elements;
+
+            document.getElementById('educationFormTitle').textContent =
+                data.id ? 'Eğitimi Düzenle' : 'Yeni Eğitim Ekle';
+
+            fields.namedItem('id').value = data.id ?? '0';
+
+            for (const name of ['title', 'subTitle', 'startDate', 'duration',
+                                'location', 'description', 'tags', 'icon']) {
+                fields.namedItem(name).value = data[name] ?? '';
+            }
+
+            fields.namedItem('isPublished').checked = !data.id || data.published === 'true';
+        });
+
+        const educationDeleteModal = document.getElementById('educationDeleteModal');
+
+        educationDeleteModal.addEventListener('show.bs.modal', event => {
+            const data = event.relatedTarget.dataset;
+
+            educationDeleteModal.querySelector('[name="id"]').value = data.id;
+            document.getElementById('educationDeleteName').textContent = data.title;
+        });
+    </script>
+}

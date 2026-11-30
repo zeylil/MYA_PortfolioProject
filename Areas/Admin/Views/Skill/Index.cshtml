@@ -1,0 +1,151 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Skills>
+
+@{
+    ViewData["Title"] = "Yetenek Yönetimi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-skills.css")" />
+}
+
+<div class="skill-admin">
+    <div class="skill-banner d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <span class="skill-symbol skill-symbol-banner" aria-hidden="true">
+                <i class="bi bi-code-slash"></i>
+            </span>
+            <div>
+                <h2 class="h4 text-white fw-bold mb-1">Yeteneklerim</h2>
+                <p class="mb-0">@Model.Count yetenek grubu</p>
+            </div>
+        </div>
+        <a asp-area="Admin" asp-controller="Skill" asp-action="CreateSkill"
+           class="btn btn-light skill-banner-button">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Yeni Yetenek Ekle
+        </a>
+    </div>
+
+    @if (TempData["SkillSuccess"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="skill-card p-4">Henüz yetenek grubu eklenmedi.</div>
+    }
+
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            var icon = string.IsNullOrWhiteSpace(item.Icon) ? "bi-code-slash" : item.Icon;
+            var colorClass = item.IconColor switch
+            {
+                "bg-icon-blue" => "skill-symbol-blue",
+                "bg-icon-mint" => "skill-symbol-mint",
+                _ => ""
+            };
+            var technologies = (item.Items ?? string.Empty).Split(
+            ',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            <div class="col-md-6 col-xl-4">
+                <article class="skill-card d-flex flex-column h-100">
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <span class="skill-symbol @colorClass" aria-hidden="true">
+                            <i class="bi @icon"></i>
+                        </span>
+                        <h3 class="h5 fw-bold mb-0 mt-2">@item.Title</h3>
+                    </div>
+                    <p class="skill-description mb-3">@item.Description</p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        @foreach (var technology in technologies)
+                        {
+                            <span class="skill-chip">@technology</span>
+                        }
+                    </div>
+
+                    <div class="mt-auto">
+                        @if (item.Proficiency is int level)
+                        {
+                            var percent = Math.Clamp(level, 0, 100);
+                            <div class="skill-level d-flex justify-content-between align-items-center mb-2">
+                                <span>Yetkinlik seviyesi</span>
+                                <strong>@($"{percent}%")</strong>
+                            </div>
+                            <div class="progress skill-progress" role="progressbar"
+                                 aria-label="@($"{item.Title} yetkinlik seviyesi")"
+                                 aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: @(percent)%"></div>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="small text-secondary mb-0">Seviye henüz belirlenmedi.</p>
+                        }
+
+                        <div class="border-top pt-3 mt-3 d-flex flex-wrap gap-2">
+                            <a asp-area="Admin" asp-controller="Skill" asp-action="UpdateSkill"
+                               asp-route-id="@item.SkillId" class="btn btn-sm skill-button-outline">
+                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Düzenle
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                    data-bs-toggle="modal" data-bs-target="#deleteSkillModal"
+                                    data-skill-id="@item.SkillId" data-skill-title="@item.Title">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i> Sil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="deleteSkillModal" tabindex="-1"
+     aria-labelledby="deleteSkillTitle" aria-describedby="deleteSkillPrompt" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-area="Admin" asp-controller="Skill" asp-action="DeleteSkill"
+              method="post" class="modal-content">
+            <input type="hidden" name="id" id="deleteSkillId" />
+
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="deleteSkillTitle">Yeteneği Sil</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Kapat"></button>
+            </div>
+
+            <div class="modal-body" id="deleteSkillPrompt">
+                <strong id="deleteSkillName"></strong> yetenek grubunu silmeyi onaylıyor musunuz?
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+                <button type="submit" class="btn btn-danger" id="confirmSkillDelete" disabled>
+                    <i class="bi bi-trash me-1" aria-hidden="true"></i> Yeteneği Sil
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const modal = document.getElementById('deleteSkillModal');
+            const idField = document.getElementById('deleteSkillId');
+            const name = document.getElementById('deleteSkillName');
+            const confirmButton = document.getElementById('confirmSkillDelete');
+
+            modal.addEventListener('show.bs.modal', event => {
+                const data = event.relatedTarget?.dataset;
+                idField.value = data?.skillId ?? '';
+                name.textContent = data?.skillTitle ?? '';
+                confirmButton.disabled = !idField.value;
+            });
+        })();
+    </script>
+}

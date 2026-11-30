@@ -1,0 +1,242 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Experience>
+
+@{
+    ViewData["Title"] = "Deneyim Yönetimi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    var totalCount = Model.Count;
+    var activeCount = Model.Count(item => item.IsActive);
+    var inactiveCount = totalCount - activeCount;
+}
+
+@section Styles {
+    <style>
+        .experience-admin {
+            --experience-purple: #512e86;
+            --experience-lilac: #f2eafb;
+            --experience-border: #e9e0f3;
+        }
+
+            .experience-admin .experience-banner {
+                background: linear-gradient(115deg, #442275, #6847aa);
+                border-radius: 1rem;
+                color: #f5ecff;
+            }
+
+            .experience-admin .experience-add,
+            .experience-admin .experience-edit {
+                color: var(--experience-purple);
+                font-weight: 600;
+            }
+
+            .experience-admin .experience-edit {
+                border: 1px solid #b2a0ca;
+            }
+
+                .experience-admin .experience-edit:hover {
+                    background: var(--experience-lilac);
+                }
+
+            .experience-admin .experience-panel,
+            .experience-admin .experience-stat {
+                background: #fff;
+                border: 1px solid var(--experience-border);
+                border-radius: 1rem;
+                box-shadow: 0 .3rem 1rem #4422750d;
+            }
+
+            .experience-admin .experience-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+                flex-shrink: 0;
+                display: inline-grid;
+                place-items: center;
+                border-radius: .7rem;
+                background: var(--experience-lilac);
+                color: var(--experience-purple);
+            }
+
+            .experience-admin .experience-banner .experience-icon {
+                background: #fff3;
+                color: #fff;
+            }
+
+            .experience-admin .experience-table thead th {
+                --bs-table-bg: #f5effc;
+                --bs-table-color: #512e86;
+                white-space: nowrap;
+            }
+
+            .experience-admin .experience-status {
+                display: inline-flex;
+                align-items: center;
+                gap: .35rem;
+                padding: .35rem .65rem;
+                border-radius: 999px;
+                font-size: .82rem;
+                font-weight: 600;
+            }
+
+            .experience-admin .experience-status-active {
+                background: #e5f5ed;
+                color: #165f42;
+            }
+
+            .experience-admin .experience-status-inactive {
+                background: #fff0e6;
+                color: #884318;
+            }
+    </style>
+}
+
+<section class="experience-admin">
+    <div class="experience-banner d-flex flex-wrap align-items-center justify-content-between gap-3 p-4 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <span class="experience-icon" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
+            <div>
+                <h2 class="h4 fw-bold text-white mb-1">Deneyimlerim</h2>
+                <p class="mb-0">İş ve staj deneyimlerini yönet.</p>
+            </div>
+        </div>
+
+        <a asp-area="Admin" asp-controller="Experience" asp-action="CreateExperience"
+           class="btn btn-light experience-add">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Yeni Deneyim Ekle
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="experience-stat d-flex align-items-center gap-3 h-100 p-3">
+                <span class="experience-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+                <div>
+                    <div class="small text-secondary">Toplam Deneyim</div>
+                    <strong class="fs-4">@totalCount</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="experience-stat d-flex align-items-center gap-3 h-100 p-3">
+                <span class="experience-icon experience-status-active"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
+                <div>
+                    <div class="small text-secondary">Aktif</div>
+                    <strong class="fs-4">@activeCount</strong>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="experience-stat d-flex align-items-center gap-3 h-100 p-3">
+                <span class="experience-icon experience-status-inactive"><i class="bi bi-dash-circle" aria-hidden="true"></i></span>
+                <div>
+                    <div class="small text-secondary">Pasif</div>
+                    <strong class="fs-4">@inactiveCount</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="experience-panel p-3 p-lg-4">
+        <div class="table-responsive">
+            <table class="table table-hover experience-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Deneyim / Pozisyon</th>
+                        <th scope="col">Kurum</th>
+                        <th scope="col">Dönem</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="experience-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+                                    <div class="text-break">
+                                        <strong>@item.Title</strong>
+                                        <div class="small text-secondary">@item.SideTitle</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-break">
+                                <div>@item.CompanyName</div>
+                                <div class="small text-secondary">@item.WorkType</div>
+                            </td>
+                            <td class="text-nowrap">
+                                <i class="bi bi-calendar3 me-1 text-secondary" aria-hidden="true"></i>@item.Duration
+                            </td>
+                            <td>
+                                <span class="experience-status @(item.IsActive ? "experience-status-active" : "experience-status-inactive")">
+                                    <i class="bi @(item.IsActive ? "bi-check-circle" : "bi-dash-circle")" aria-hidden="true"></i>
+                                    @(item.IsActive ? "Aktif" : "Pasif")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-area="Admin" asp-controller="Experience" asp-action="UpdateExperience"
+                                       asp-route-id="@item.ExperienceId" class="btn btn-sm experience-edit">
+                                        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Düzenle
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal" data-bs-target="#deleteExperienceModal"
+                                            data-experience-id="@item.ExperienceId"
+                                            data-experience-title="@item.Title">
+                                        <i class="bi bi-trash me-1" aria-hidden="true"></i>Sil
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (totalCount == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-secondary py-4">Henüz deneyim eklenmedi.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="deleteExperienceModal" tabindex="-1"
+     aria-labelledby="deleteExperienceTitle" aria-describedby="deleteExperiencePrompt" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-area="Admin" asp-controller="Experience" asp-action="DeleteExperience"
+              method="post" class="modal-content">
+            <input type="hidden" name="id" id="deleteExperienceId" />
+
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="deleteExperienceTitle">Deneyimi Sil</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body" id="deleteExperiencePrompt">
+                <strong id="deleteExperienceName"></strong> kaydını silmek istediğinizden emin misiniz?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-danger" id="deleteExperienceConfirm" disabled>Deneyimi Sil</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const modal = document.getElementById('deleteExperienceModal');
+
+            modal.addEventListener('show.bs.modal', event => {
+                const experience = event.relatedTarget?.dataset;
+                const id = experience?.experienceId ?? '';
+
+                document.getElementById('deleteExperienceId').value = id;
+                document.getElementById('deleteExperienceName').textContent =
+                    experience?.experienceTitle ?? '';
+                document.getElementById('deleteExperienceConfirm').disabled = !id;
+            });
+        })();
+    </script>
+}

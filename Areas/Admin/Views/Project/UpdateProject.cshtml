@@ -1,0 +1,130 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Project
+
+@{
+    ViewData["Title"] = "Proje Düzenle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<form asp-area="Admin"
+      asp-controller="Project"
+      asp-action="UpdateProject"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="ProjectId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Proje Adı</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Açıklama</label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GithubUrl" class="form-label">GitHub Bağlantısı</label>
+        <input asp-for="GithubUrl" class="form-control" />
+        <span asp-validation-for="GithubUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Kategori</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">Kategori seçiniz</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Technologies" class="form-label">Kullanılan Teknolojiler</label>
+        <input asp-for="Technologies"
+               class="form-control"
+               placeholder="Örnek: ASP.NET Core, EF Core, SQL Server" />
+        <div class="form-text">Teknolojileri virgülle ayırarak yaz.</div>
+    </div>
+    <div class="mb-3">
+        @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+        {
+            <img src="@Url.Content(Model.CoverImageUrl)"
+                 alt="Mevcut proje kapağı"
+                 class="d-block rounded mb-2"
+                 width="180" />
+        }
+
+        <label asp-for="CoverImageFile" class="form-label">Yeni Kapak Görseli</label>
+        <input asp-for="CoverImageFile"
+               type="file"
+               accept=".jpg,.jpeg,.png,.webp"
+               class="form-control" />
+        <div class="form-text">Mevcut kapağı korumak için bu alanı boş bırak.</div>
+        <span asp-validation-for="CoverImageFile" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Değişiklikleri Kaydet</button>
+    <button type="button"
+            id="openDeleteDialog"
+            class="btn btn-outline-danger ms-2">
+        <i class="bi bi-trash" aria-hidden="true"></i> Projeyi Sil
+    </button>
+
+    <a asp-area="Admin"
+       asp-controller="Project"
+       asp-action="ProjectList"
+       class="btn btn-outline-secondary">
+        İptal
+    </a>
+</form>
+ <dialog id="deleteProjectDialog"
+        class="border-0 rounded-3 shadow p-4"
+        aria-labelledby="deleteProjectTitle"
+        aria-describedby="deleteProjectMessage"
+        style="width: min(420px, calc(100% - 2rem));">
+
+    <h2 id="deleteProjectTitle" class="h5 mb-2">Projeyi sil</h2>
+
+    <p id="deleteProjectMessage" class="text-muted mb-4">
+        <strong>@Model.Title</strong> projesini silmek istediğinizden emin misiniz?
+    </p>
+
+    <form asp-area="Admin"
+          asp-controller="Project"
+          asp-action="DeleteProject"
+          asp-route-id="@Model.ProjectId"
+          method="post"
+          class="d-flex justify-content-end gap-2">
+
+        <button type="button"
+                id="cancelDeleteProject"
+                class="btn btn-light"
+                autofocus>
+            Vazgeç
+        </button>
+
+        <button type="submit" class="btn btn-danger">
+            Projeyi Sil
+        </button>
+    </form>
+</dialog>
+
+<style>
+#deleteProjectDialog::backdrop {
+    background-color: rgba(30, 34, 55, 0.4);
+}
+</style>
+
+<script>
+    const deleteDialog = document.getElementById('deleteProjectDialog');
+
+    document.getElementById('openDeleteDialog').addEventListener('click', () => {
+        deleteDialog.showModal();
+    });
+
+    document.getElementById('cancelDeleteProject').addEventListener('click', () => {
+        deleteDialog.close();
+    });
+</script>

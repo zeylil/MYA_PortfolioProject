@@ -1,0 +1,245 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Message>
+
+@{
+    ViewData["Title"] = "Mesajlar";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    string status = ViewBag.Status ?? "all";
+    string sort = ViewBag.Sort ?? "newest";
+}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge text-bg-light border">Toplam: @ViewBag.TotalCount</span>
+    <span class="badge text-bg-success">
+        Okunan: <span id="readCount">@ViewBag.ReadCount</span>
+    </span>
+
+    <span class="badge text-bg-warning">
+        Okunmayan: <span id="unreadCount">@ViewBag.UnreadCount</span>
+    </span>
+</div>
+
+<form asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+      method="get" class="row g-2 mb-3">
+
+    <div class="col-md-5">
+        <label for="search" class="form-label">Mesaj ara</label>
+        <input id="search" name="search" value="@ViewBag.Search"
+               class="form-control" placeholder="Konu veya e-posta" />
+    </div>
+
+    <div class="col-md-3">
+        <label for="sort" class="form-label">Tarih sırası</label>
+        <select id="sort" name="sort" class="form-select">
+            <option value="newest" selected="@(sort == "newest")">En yeni önce</option>
+            <option value="oldest" selected="@(sort == "oldest")">En eski önce</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label for="fromDate" class="form-label">Başlangıç tarihi</label>
+        <input type="date" id="fromDate" name="fromDate"
+               value="@ViewBag.FromDate" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label for="toDate" class="form-label">Bitiş tarihi</label>
+        <input type="date" id="toDate" name="toDate"
+               value="@ViewBag.ToDate" class="form-control" />
+    </div>
+
+    <div class="col-12 d-flex flex-wrap gap-2">
+        <button type="submit" name="status" value="@status" class="btn btn-primary">
+            <i class="bi bi-search me-1" aria-hidden="true"></i> Ara / Filtrele
+        </button>
+
+        <button type="submit" name="status" value="all"
+                class="btn btn-outline-secondary @(status == "all" ? "active" : "")">
+            Tüm Mesajlar
+        </button>
+
+        <button type="submit" name="status" value="unread"
+                class="btn btn-outline-warning @(status == "unread" ? "active" : "")">
+            <i class="bi bi-envelope me-1" aria-hidden="true"></i> Okunmayan Mesajlar
+        </button>
+
+        <button type="submit" name="status" value="read"
+                class="btn btn-outline-success @(status == "read" ? "active" : "")">
+            <i class="bi bi-envelope-open me-1" aria-hidden="true"></i> Okunan Mesajlar
+        </button>
+
+        <a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+           class="btn btn-link">Filtreleri Temizle</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Gönderen</th>
+                <th>E-posta</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MessageId</td>
+                    <td>@item.NameSurname</td>
+                    <td>@item.Email</td>
+                    <td>@item.Subject</td>
+                    <td>@item.SendDate.ToString("dd MMM yyyy HH:mm")</td>
+                    <td>
+                        <span id="message-status-@item.MessageId"
+                              class="badge @(item.IsRead ? "text-bg-success" : "text-bg-warning")">
+                            @(item.IsRead ? "Okundu" : "Okunmadı")
+                        </span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2">
+                            <form asp-area="Admin"
+                                  asp-controller="Message"
+                                  asp-action="OpenMessage"
+                                  asp-route-id="@item.MessageId"
+                                  method="post"
+                                  class="open-message-form"
+                                  data-message-id="@item.MessageId">
+
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-envelope-open me-1" aria-hidden="true"></i> Mesajı Aç
+                                </button>
+                            </form>
+
+                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                    data-bs-toggle="modal" data-bs-target="#deleteMessageModal"
+                                    data-message-id="@item.MessageId">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i> Sil
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            }
+
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">Gösterilecek mesaj yok.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="modal fade" id="messageDetailModal" tabindex="-1"
+     aria-labelledby="messageDetailTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="messageDetailTitle" class="modal-title h5">Mesaj Detayı</h2>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+
+            <div class="modal-body">
+                <p id="messageDetailInfo" class="small text-muted text-break"
+                   style="white-space: pre-line;" role="status"></p>
+                <div id="messageDetailText" class="text-break"
+                     style="white-space: pre-wrap;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteMessageModal" tabindex="-1"
+     aria-labelledby="deleteMessageTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-area="Admin" asp-controller="Message" asp-action="DeleteMessage"
+              method="post" class="modal-content">
+            <input type="hidden" name="id" id="deleteMessageId" />
+
+            <div class="modal-header">
+                <h2 id="deleteMessageTitle" class="modal-title h5">Mesajı Sil</h2>
+            </div>
+            <div class="modal-body">Bu mesajı silmek istediğinizden emin misiniz?</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+                <button type="submit" class="btn btn-danger">Mesajı Sil</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const deleteMessageModal = document.getElementById('deleteMessageModal');
+
+        deleteMessageModal.addEventListener('show.bs.modal', (event) => {
+            document.getElementById('deleteMessageId').value =
+                event.relatedTarget.dataset.messageId;
+        });
+    </script>
+    <script>
+        const detailModal = new bootstrap.Modal(document.getElementById('messageDetailModal'));
+        const detailTitle = document.getElementById('messageDetailTitle');
+        const detailInfo = document.getElementById('messageDetailInfo');
+        const detailText = document.getElementById('messageDetailText');
+        let detailRequest = 0;
+
+        document.querySelectorAll('.open-message-form').forEach(form => {
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+
+                const request = ++detailRequest;
+                detailTitle.textContent = 'Mesaj Detayı';
+                detailInfo.textContent = 'Mesaj yükleniyor…';
+                detailText.textContent = '';
+                detailModal.show();
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Mesaj açılamadı.');
+                    }
+
+                    const message = await response.json();
+                    const status = document.getElementById(
+                        `message-status-${form.dataset.messageId}`
+                    );
+
+                    status.textContent = 'Okundu';
+                    status.classList.replace('text-bg-warning', 'text-bg-success');
+
+                    if (request !== detailRequest) return;
+
+                    document.getElementById('readCount').textContent = message.readCount;
+                    document.getElementById('unreadCount').textContent = message.unreadCount;
+
+                    detailTitle.textContent = message.subject;
+                    detailInfo.textContent =
+                        `Gönderen: ${message.sender}\nE-posta: ${message.email}\nTarih: ${message.sentAt}`;
+                    detailText.textContent = message.body;
+                } catch {
+                    if (request === detailRequest) {
+                        detailInfo.textContent = 'Mesaj açılamadı. Lütfen tekrar deneyin.';
+                    }
+                }
+            });
+        });
+    </script>
+}

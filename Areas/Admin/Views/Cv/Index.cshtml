@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<h2>CV Güncelle</h2>
+<p>Ana sayfadaki “CV İndir” butonundan indirilecek PDF dosyasını seçin.</p>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<form asp-area="Admin"
+      asp-controller="Cv"
+      asp-action="Index"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label for="cvFile" class="form-label">CV dosyası (PDF)</label>
+
+        <input type="file"
+               id="cvFile"
+               name="cvFile"
+               class="form-control"
+               accept=".pdf,application/pdf"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        CV’yi Güncelle
+    </button>
+</form>
+
